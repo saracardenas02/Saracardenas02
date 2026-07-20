@@ -1,71 +1,60 @@
-# Instrucciones para publicar el Profile README en GitHub
+# Instrucciones para publicar tu perfil de GitHub
 
-Sigue estos pasos para que tu README aparezca en `github.com/Saracardenas02`.
+## ¿Por qué funciona así?
 
----
+GitHub muestra automáticamente un README especial en tu perfil público cuando:
+1. Existe un repositorio con tu username exacto: `Saracardenas02`
+2. Ese repositorio es público
+3. Tiene un `README.md` en la raíz (no en subcarpetas)
 
-## Paso 1: Crear el repositorio `.github` en GitHub Web
+## Pasos
 
-1. Ve a [https://github.com/new](https://github.com/new) e inicia sesión como `Saracardenas02`.
-2. En el campo **Repository name**, escribe exactamente: `.github`
-3. Selecciona **Public**.
-4. Deja desmarcada la opción "Initialize this repository with a README".
-5. Haz clic en **Create repository**.
+### Paso 1: Crear el repositorio en GitHub
 
----
+1. Ve a https://github.com/new
+2. En "Repository name" escribe exactamente: `Saracardenas02`
+3. Selecciona **Public**
+4. NO inicialices con README (dejar vacío)
+5. Clic en **Create repository**
 
-## Paso 2: Inicializar el repositorio local y hacer push
+### Paso 2: Subir el README desde tu PC
 
-Abre PowerShell y ejecuta los siguientes comandos uno por uno:
+Abre PowerShell en `C:\dev\github-profile` y ejecuta:
 
 ```powershell
-# Ir a la carpeta del proyecto
-cd C:\dev\github-profile
-
-# Inicializar git
-git init
-
-# Agregar el archivo al staging
-git add profile\README.md
-
-# Hacer el commit con el mensaje requerido
-git commit -m "docs: add professional profile README"
-
-# Configurar la rama principal como 'main'
-git branch -M main
-
-# Conectar con tu repositorio remoto en GitHub
-# (reemplaza Saracardenas02 con tu usuario si fuera diferente)
-git remote add origin https://github.com/Saracardenas02/.github.git
-
-# Subir los cambios
+git remote add origin https://github.com/Saracardenas02/Saracardenas02.git
 git push -u origin main
 ```
 
-> **Nota:** Git te pedirá tu usuario y contraseña de GitHub. Si tienes autenticación de dos factores (2FA) activada, necesitas usar un **Personal Access Token** en lugar de tu contraseña.
-> Puedes crear uno en: [https://github.com/settings/tokens](https://github.com/settings/tokens) → "Generate new token (classic)" → selecciona el scope `repo`.
+Si te pide credenciales:
+- Usuario: `Saracardenas02`
+- Contraseña: usa un **Personal Access Token** (no tu contraseña de GitHub)
+  - Créalo en: GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token
+  - Permisos necesarios: `repo`
 
----
+### Paso 3: Verificar
 
-## Paso 3: Verificar el resultado
+Ve a https://github.com/Saracardenas02 — deberías ver el README en tu perfil.
 
-1. Ve a [https://github.com/Saracardenas02](https://github.com/Saracardenas02) en tu navegador.
-2. Deberías ver el README con tu presentación profesional en la página de perfil.
-
----
-
-## Estructura de archivos
+## Estructura de archivos en este repo
 
 ```
 C:\dev\github-profile\
-└── profile\
-    └── README.md    ← Este es el archivo que se mostrará en tu perfil
+├── README.md                ← Este va a la raíz del repo Saracardenas02
+└── setup-instructions.md   ← Este archivo (solo para referencia local)
 ```
 
----
+## Troubleshooting
 
-## Solución de problemas comunes
+**Error: "remote origin already exists"**
+```powershell
+git remote set-url origin https://github.com/Saracardenas02/Saracardenas02.git
+git push -u origin main
+```
 
-- **"remote origin already exists"**: ejecuta `git remote remove origin` y vuelve a agregar el remote.
-- **"failed to push"**: asegúrate de que el repo en GitHub esté completamente vacío (sin README inicial).
-- **El README no aparece en el perfil**: verifica que el repo se llame exactamente `.github` (con el punto al inicio) y que el archivo esté en la carpeta `profile/`.
+**Error: "Authentication failed"**
+→ Usa un Personal Access Token como contraseña (ver Paso 2)
+
+**El README no aparece en el perfil**
+→ Verifica que el repo se llama exactamente `Saracardenas02` (igual a tu username)
+→ Verifica que el `README.md` está en la raíz del repo (no en subcarpetas)
